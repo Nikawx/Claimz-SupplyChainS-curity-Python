@@ -1,0 +1,14 @@
+FROM python:3.10-slim
+
+RUN pip install --no-cache-dir devpi-server devpi-web devpi-client
+
+RUN mkdir -p /srv/devpi
+VOLUME ["/srv/devpi"]
+
+EXPOSE 3141
+
+ENTRYPOINT [ "sh", "-c", "\
+    if [ ! -d \"/srv/devpi/.data\" ]; then \
+        devpi-init --serverdir=/srv/devpi; \
+    fi; \
+    exec devpi-server --serverdir=/srv/devpi --host=0.0.0.0 --port=3141" ]

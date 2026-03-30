@@ -1,0 +1,1 @@
+INFO : Your package: ('requests', '2.32.5') is being analyzed; it will soon be available on the private repository !

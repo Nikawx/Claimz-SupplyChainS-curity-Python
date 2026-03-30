@@ -1,0 +1,61 @@
+services:
+  devpi:
+    build:
+      context: .
+      dockerfile: Dockerfile_devpi
+    container_name: devpi
+    ports:
+      - "3141:3141"
+    volumes:
+      - ./devpi-data:/root/.devpi
+    command: ["/init-devpi.sh"]
+    cap_drop:
+      - ALL
+
+    deploy:
+      resources:
+        limits:
+          cpus: "{{ (ansible_processor_vcpus * 0.25) | round(2) }}"
+          memory: "{{ (ansible_memtotal_mb * 0.25) | int }}M"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile_api
+    container_name: claims_api
+    depends_on:
+      - devpi
+      - ollama
+    environment:
+      PYTHONPATH: /app
+      OLLAMA_HOST: http://ollama:11434
+    ports:
+      - "8000:8000"
+    cap_drop:
+      - ALL
+    # security_opt:
+    #   - seccomp:./seccomp-claim-api.json
+
+    deploy:
+      resources:
+        limits:
+          cpus: "{{ (ansible_processor_vcpus * 0.25) | round(2) }}"
+          memory: "{{ (ansible_memtotal_mb * 0.25) | int }}M"
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    # Not published to host by default; api talks to it over the compose network at http://ollama:11434
+    volumes:
+      - ollama-data:/root/.ollama
+    cap_drop:
+      - ALL
+
+    deploy:
+      resources:
+        limits:
+          cpus: "{{ (ansible_processor_vcpus * 0.25) | round(2) }}"
+          memory: "{{ (ansible_memtotal_mb * 0.25) | int }}M"
+
+volumes:
+  ollama-data:

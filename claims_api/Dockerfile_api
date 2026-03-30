@@ -1,0 +1,19 @@
+FROM python:3.11-slim
+
+RUN adduser --disabled-password --gecos "" worker
+
+USER worker
+WORKDIR /home/worker
+
+ENV PATH="/home/worker/.local/bin:${PATH}"
+
+COPY --chown=worker:worker requirements.txt .
+
+RUN pip install --user --no-cache-dir -r requirements.txt
+RUN pip install --user --no-cache-dir devpi-client
+
+COPY --chown=worker:worker . .
+
+ENV PYTHONPATH=/home/worker
+
+CMD ["python3", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

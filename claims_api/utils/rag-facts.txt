@@ -1,0 +1,215 @@
+Backdoors in programs are often obfuscated using various encryption methods.
+All encrypted data must be reported.
+Backdoored programs often contain hard-coded IP addresses.
+Long base64-encoded strings without explanatory comments.
+Long hexadecimal sequences assigned to variables without metadata.
+Frequent use of eval() or equivalent on external data.
+Use of exec() or system() on downloaded content.
+Downloading binaries then executing them without integrity checks.
+HTTP requests to undocumented domains or hosts.
+Hard-coded IPs inside source code.
+Non-standard ports used without documented reason.
+Credentials (user/password/api_key) stored in plaintext.
+Variables named backdoor, hidden, secret_listener, etc.
+Functions with vague names like do_magic() or worker() without doc.
+Silent catching of all exceptions that hides failures.
+Use of obfuscators or heavy minification without explanation.
+Manual encryption loops (XOR/ROT) applied to strings.
+Third-party modules imported from arbitrary URLs.
+Environment checks that detect VMs or sandboxes.
+Code that probes for debugging tools (gdb, strace, lldb).
+Checks for container/sandbox artifacts (/.dockerenv, /proc/*).
+Code that suppresses or removes audit logs.
+Dynamic code loading with runtime reflection.
+Loading native libraries from temporary paths.
+Use of opaque telemetry endpoints.
+Encoding resources at runtime then decoding for use.
+Unjustified access to private keys or ~/.ssh files.
+Installation of scheduled tasks (cron/Task Scheduler) silently.
+Self-modifying code or runtime patching of binaries.
+Outbound traffic on raw sockets or suspicious protocols.
+Frequent DNS queries with many dynamic subdomains.
+Use of DNS to carry encoded data (DNS tunneling).
+Encrypted network traffic to undocumented endpoints.
+Runtime encryption of bundled resources.
+Use of suspicious or personal cloud storage for payloads.
+Creation of reverse shells or persistent connections.
+Sockets listening only after an external trigger.
+Exfiltration via covert channels (ICMP, DNS, HTTP headers).
+Updater mechanism that ignores signature verification.
+Unauthorized modifications to /etc/hosts or host resolution.
+Checks for antivirus/EDR presence to alter behavior.
+Exposed .git directories containing history and secrets.
+APIs that interact with other processes or manipulate PID space.
+Archiving and uploading large system directories without cause.
+Temporary files written to /tmp or /dev/shm with executable flags.
+Code that accepts commands embedded in comments or issues.
+Steganography inside images or audio for hidden payloads.
+Imports of unmaintained or abandoned libraries without reason.
+Conditional imports that only trigger in production environments.
+Time-locked logic that activates after a specific date.
+Code that expects a special key in an HTTP header to enable features.
+Exfiltration of system metadata (uname, PID, UID) to external servers.
+Special-case behavior for certain user-agents or hostnames.
+Dynamic code loaded from base64 or other encodings.
+Processes that disappear after completing actions.
+Creation of system users silently.
+Programmatic edits to sudoers or privilege escalation files.
+Obfuscated function names and mangled identifiers.
+Frequent reads of /proc/*/fd without clear purpose.
+Use of cryptography libraries without recorded versions.
+Committed .env or config files containing secrets.
+Attempts to bypass integrity checks (tampering with checksums).
+Repeated use of sleep() combined with network checks for timing channels.
+Runtime patching of system libraries or kernel modules.
+Checks of public IP that gate behavior.
+Deletion or rewriting of syslog or other logs.
+Scripts that disable monitoring services or change configs.
+Template engines evaluating unfiltered expressions.
+Use of Python pickle/marshal on untrusted input.
+Unsafe deserialization of user-provided data.
+Configuration files containing undocumented callback URLs.
+Alteration of binary version strings or checksums.
+Addition of experimental network backends as fallback.
+PATH manipulation to load attacker-supplied libs.
+Plugins downloaded and executed without whitelist validation.
+Public queues (SQS, etc.) used as command channels without auth.
+Conditional logging that hides critical actions.
+Build scripts that insert hidden post-install steps.
+Low-level OS API calls with no documentation.
+Shell commands constructed by concatenating user input.
+Windows native API calls (CreateRemoteThread/LoadLibrary) used silently.
+Binaries recently modified by non-maintainer accounts.
+Automatic reverse SSH tunnels created to remote hosts.
+Missing integrity verification for downloadable components.
+Missing digital signature validation for updates.
+Global exception handler patched to suppress errors.
+Creation of .socket or .pid files in world-writable directories.
+Changing file ownership or permissions to hide files.
+Activation dependent on presence of a trigger file.
+Compiler flags that enable hidden functionality.
+Third-party plugins referenced from personal domains.
+Binaries with unused or strange ELF/PE sections.
+Encrypting local files and then posting them externally.
+Executables distributed with excessive file permissions.
+Use of internal/debug APIs in production code.
+Git hooks that leak code or credentials on push.
+Unit tests containing real credentials or external endpoints.
+Scripts configuring reverse proxies to external IPs.
+Presence of kill-switch or commented-out deactivation logic.
+Code that modifies the ARP table or networking stack.
+Dynamic license or key generation without verification.
+Use of public messaging APIs (Telegram, Slack) for commands.
+UDP listeners on unexpected ports.
+Use of P2P networks for module retrieval.
+Config files with allow_all=true or wildcard ACLs.
+Access control enforced only by hostname.
+Persistent routes added to route tables toward external hosts.
+Logs or archives pushed to external non-approved storage.
+Native code executed from memory without a disk binary.
+Payloads embedded in base64 with associated decoders.
+Files containing odd signatures or rare keywords.
+Webhooks and notifications to non-approved external services.
+Platform APIs used to run arbitrary commands.
+System fingerprinting (MAC, serial, hostname) for targeting.
+Direct kernel interfacing or syscalls in userland code.
+Orphaned child processes that continue after parent exit.
+Sudden network latency spikes tied to bulk transfers.
+Regular “check-in” patterns to a command-and-control server.
+Services installed via custom .service files rather than package manager.
+Commands that unload host monitoring drivers or modules.
+Programmatic addition of cron jobs using crontab programmatically.
+Code that loads modules from public cloud buckets without checks.
+Use of system identifiers for feature gating (serial numbers, MACs).
+Deletion of backups or snapshots post-compromise activity.
+Geofenced behavior that activates by host location.
+IPC channels used for remote process control.
+Code altering configuration of critical services (ssh, firewall).
+Commented “switch” variables that toggle hidden features.
+Invocation of networking tools (nc, socat, ncat) from code.
+Attempts to bypass standard authentication mechanisms.
+README files containing ambiguous statements about data collection.
+Code contacting multiple third-party DNS providers mysteriously.
+Custom encoders used to hide payload contents.
+World-writable directories (777) containing executables.
+Searches for .pem/.pfx/.key files followed by outbound transfer.
+Auto-updates that ignore a whitelist of trusted sources.
+Persistent encrypted tunnel to an unknown remote endpoint.
+Delayed activation logic meant to evade quick scans.
+Logs written to obscure paths not covered by monitoring.
+Abnormal bulk reads from databases (sudden high SELECT volume).
+Integration with anonymous messaging services for control signals.
+Time-of-day specific data collection routines.
+Self-healing watchers that restore deleted malicious files.
+Dependencies pulled from personal Git repositories.
+Variable names encoded or encrypted to hide purpose.
+Programmatic sysctl or kernel parameter changes.
+Hostname-specific activation logic (exact match gating).
+Modules signed with keys not controlled by the organization.
+External flags that toggle dormant capabilities.
+Network payloads compressed or encoded in unusual formats.
+Use of unsalted hashing for sensitive tokens or keys.
+Reverse shell hidden behind legitimate service functionality.
+Scripts removing ACLs or changing ownership to hide traces.
+Code strings like "if authorized_key then run" present in source.
+Incongruent behavior documented in commits with no linked issue.
+Long strings of random-looking mutex names created at runtime.
+Process names that mimic legitimate OS processes.
+Frequent short-lived outbound connections to many hosts.
+Strings obfuscated by concatenation at runtime.
+Custom serialization used to hide command payloads.
+Timing-based channels used for covert signaling.
+Activation only upon receipt of a nonstandard external signal.
+Maintenance-mode flags granting privileged access.
+Secret dev-only authentication endpoints left in production.
+Undocumented admin interfaces or consoles included in builds.
+Excessive use of UID 0 or sudo in scripts without reason.
+Use of chattr to make files immutable after modification.
+Attempts to change or neutralize SELinux/AppArmor protections.
+Execution of code directly from memory buffers.
+Embedded payloads plus decoders in the same repository.
+Presence of unusual keywords or markers in binary sections.
+External notifications to non-company endpoints after events.
+APIs allowing platform-level command execution.
+Host fingerprinting prior to executing high-risk actions.
+Direct kernel messaging or netlink use from userland code.
+Persistent orphaned processes left after crashes.
+Correlated increases in outbound traffic during business hours.
+Heartbeat or beacon pattern matching a C2 check-in schedule.
+Services installed from non-packaged installer scripts.
+Audit or logging services disabled programmatically.
+Programmatic cron entry creation without admin approval.
+Code retrieving modules from anonymous cloud storage.
+Use of hardware IDs for targeted backdoor activation.
+Automated removal of backups when sensitive files are modified.
+Behavior that depends on detected geographical location.
+Inter-process communication used to issue remote commands.
+Scripts changing critical service configurations silently.
+Hidden runtime switches commented in code base.
+Use of netcat/socat for raw TCP/UDP piping of data.
+Attempts to bypass authentication using custom headers.
+Ambiguous README lines that mention data collection or telemetry.
+Code resolving with multiple DNS providers in quick succession.
+Obfuscation layers (packers, custom encoders) wrapped around code.
+Publicly writable directories containing executable artifacts.
+Search for private keys followed by outbound transfers to unknown hosts.
+Auto-update mechanisms that accept any remote artifact.
+Persistent encrypted tunnel (SSH/SSL) to suspicious peer.
+Activation delays to evade initial triage and detection windows.
+Log files written to non-monitored folders on disk.
+Suspicious bulk DB reads or exports at odd times.
+Anonymous messaging or paste services used as C2 backchannels.
+Time-limited behavior that enables data collection during windows.
+Watcher processes that recreate deleted files or services.
+Dependencies that originate from untrusted Git hosts.
+Obfuscated identifier names to hide variable purpose.
+Runtime sysctl changes to lower system defenses.
+Exact hostname checks controlling sensitive behavior.
+Third-party module signatures from unknown authorities.
+External flag files that enable hidden features on demand.
+Compressed/encoded network payloads with small entropy markers.
+Unsalted hashes storing secrets or session tokens.
+Reverse shell functionality seemingly wrapped by legit services.
+Scripts that remove ACLs/ownership to evade discovery.
+Strings like "if authorized_key then run" or similar conditionals.
+Unexpected behavior described in commits without issues.
